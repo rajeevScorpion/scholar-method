@@ -78,3 +78,13 @@ test("--strict exits 1 on hard findings only; advisory alone passes", () => {
 test("proper names with US spelling are left alone", () => {
   assert.deepEqual(lint("The International Organization for Standardization published it."), []);
 });
+
+test("audience-facing: workflow terms and the author's name are flagged as likely, and can be switched off", () => {
+  const text = "This tranche is held pending checks. Asha's grouping is a first step. The sample is purposive.";
+  const f = lint(text, { owner_names: ["Asha"] });
+  assert.deepEqual(rules(f).filter((r) => r !== "us-spelling"), ["production-term", "production-term", "owner-named"]);
+  assert.ok(f.every((x) => x.severity === "likely"));
+  assert.deepEqual(rules(lint(text, { audience_facing: false, owner_names: ["Asha"] })), []);
+  assert.deepEqual(rules(lint("The batch was coded.", { production_terms: ["batch"] })), ["production-term"]);
+  assert.deepEqual(lint('A quote reads "this tranche" and a citation (Asha, 2020) stays.', { owner_names: ["Asha"] }), []);
+});

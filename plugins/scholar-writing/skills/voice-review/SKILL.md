@@ -37,6 +37,9 @@ fix nothing unless the scholar asks.
 | `no_contractions` | true | flag contractions in authored prose |
 | `ai_register` | true | advisory flags for generic AI phrases (delve, landscape, robust, pivotal, transformative) |
 | `protected_terms` | [] | extra words and phrases `fact-guard.mjs` must find unchanged |
+| `audience_facing` | true | flag workflow terms and the author's name in prose (`likely`), so a draft never reads as a work log |
+| `production_terms` | built-in list | replaces the built-in workflow terms (tranche, intake, candidate pool, working target, this session ...) |
+| `owner_names` | [] | the scholar's own name or names; flagged when they appear in prose outside citations |
 
 ### Venue overrides
 A venue may require US spelling or the serial comma. Set the keys above AND add a line to the project's decisions
@@ -47,7 +50,9 @@ that venue only; say which.
 ## 3. Judgement review (describe, do not rewrite)
 Read against the profile's rules 1 to 3 and 8 to 12. Report in short bullets, each with the line and why: inflated
 claims, a mixed result stated as a confident one, hedges that vanished or appeared, repeated sentence patterns,
-forced triplets, status and tense errors (ongoing work in the past tense), a claim with no visible support. Offer a
+forced triplets, status and tense errors (ongoing work in the past tense), a claim with no visible support, owner-facing passages (the
+scholar as the actor of working steps, workflow vocabulary) and any edit that changes an evidence-status word (case,
+finding, published, verified). Offer a
 rewrite of one sentence only when the scholar asks. Never add uncertainty or errors to sound human.
 
 ## 4. Optional Humanizer pass (only if the scholar asks)

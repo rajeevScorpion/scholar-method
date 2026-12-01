@@ -1,5 +1,14 @@
 # Changelog
 
+## scholar-writing 0.1.4 (2026-12-01)
+- Audience-facing drafting (from harvest proposal HRV-2026-12-01-keep-drafts-audience-facing-at-every): `draft` now
+  requires every section to read as academic prose for an outside reader at every stage, with no owner-facing or
+  workflow language and limitations stated as method statements.
+- `lint-prose.mjs` gains an `audience_facing` check (default on, severity `likely`): built-in workflow terms
+  (replaceable with `writing.production_terms`) and the scholar's own name from `writing.owner_names`. Quotations
+  and citations are skipped as before. `voice-review` also flags edits that change evidence-status words.
+- Test for the new check.
+
 ## 0.1.3 (2026-11-25)
 - Citation styles: APA 7 is the default; the style is the `csl:` setting, so switching style never rewrites the text.
   `scholar.json` gains `citation: {style, csl}` (new projects get `apa-7`; `validate` checks it; `profile.citation_style`

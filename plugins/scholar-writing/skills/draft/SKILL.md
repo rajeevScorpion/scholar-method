@@ -34,6 +34,12 @@ in Codex. Load `scholar-contract` first. `$SCHOLAR` is `scholar-start/scripts/sc
   (marked as the author's), **assistant suggestions** (listed outside the prose, as options, never in it).
 - Cite opposing sources where the claim is contested. Do not turn a mixed result into a confident one.
 - Status and tense: ongoing work stays ongoing.
+- Audience-facing at every stage: every section must make sense to an outside academic reader whenever it is read,
+  even mid-project. Write about the study, not the workflow. The scholar is never the actor of routine steps
+  ("the scholar's preliminary grouping" becomes "a preliminary grouping"), and production words (tranche, held,
+  intake, candidate pool, working target, this session) stay out. Limitations are kept as method or limitation
+  statements ("dates are catalogue dates and have not been independently confirmed"). IDs, holds and helper use
+  stay in the records.
 
 ## 3. Four passes (from the writing contract)
 1. **Claim pass.** Is each claim supported and suitably qualified? Are the sources real and actually read? Which

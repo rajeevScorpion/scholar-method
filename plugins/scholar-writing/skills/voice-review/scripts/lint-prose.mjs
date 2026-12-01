@@ -8,7 +8,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
-const DEFAULTS = { no_dashes: true, no_oxford_comma: true, spelling: "indian", no_contractions: true, ai_register: true };
+const DEFAULTS = { no_dashes: true, no_oxford_comma: true, spelling: "indian", no_contractions: true, ai_register: true, audience_facing: true, owner_names: [] };
 
 // ---------- args and config ----------
 const argv = process.argv.slice(2), files = [], opt = {};
@@ -75,6 +75,9 @@ const AI = [
   /\bplays? an? (?:crucial|vital|key|pivotal) role\b/gi, /\bever-evolving\b/gi, /\bshed(?:s|ding)? light on\b/gi,
   /\bunderscor(?:e|es|ed|ing)\b/gi, /\bleverag(?:e|es|ed|ing)\b/gi,
 ];
+// Workflow words that make a chapter read as a work log; a project can replace the list with writing.production_terms.
+const PRODUCTION = ["tranche", "intake", "candidate pool", "working target", "this session", "pending registration", "held pending", "researcher-supplied"];
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const Z = "analyz organiz recogniz realiz emphasiz summariz utiliz prioritiz minimiz maximiz categoriz characteriz conceptualiz generaliz hypothesiz standardiz normaliz visualiz optimiz synthesiz theoriz criticiz operationaliz formaliz customiz finaliz stabiliz mobiliz centraliz digitiz authoriz capitaliz internaliz institutionaliz legitimiz rationaliz socializ specializ harmoniz globaliz localiz personaliz commercializ contextualiz problematiz".split(" ");
 const Zs = Z.map((z) => z.slice(0, -1) + "s");
 const SUFFIX = "(e|es|ed|ing|ation|ations|er|ers)";
@@ -144,6 +147,10 @@ function lint(file) {
       if (cap(m[0]) && (cap(before) || cap(after) || (before && !/[.!?:]\s*$/.test(t.slice(0, m.index))))) return; // part of a proper name, for example "International Organization"
       add(m.index, m[0].length, us ? "uk-spelling" : "us-spelling", "error", `${us ? "British" : "US"} spelling "${m[0]}": use "${(us ? f[3] : f[1])(...m)}"`);
     });
+  }
+  if (rules.audience_facing) {
+    for (const term of rules.production_terms ?? PRODUCTION) each(new RegExp(`\\b${esc(term)}s?\\b`, "gi"), (m) => add(m.index, m[0].length, "production-term", "likely", `workflow term "${m[0]}": state it as method or limitation, or keep it in the records`));
+    for (const name of rules.owner_names ?? []) each(new RegExp(`\\b${esc(name)}(?:['’]s)?\\b`, "g"), (m) => add(m.index, m[0].length, "owner-named", "likely", `"${m[0]}" named in prose: write about the study, not the author's working steps`));
   }
   if (rules.ai_register) for (const re of AI) each(re, (m) => add(m.index, m[0].length, "ai-register", "advisory", `generic AI register "${m[0]}": keep only if it carries meaning`));
 

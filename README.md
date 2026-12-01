@@ -126,7 +126,7 @@ Skills load on demand (the words are [below](#the-words-youll-use)). In Claude C
 | Skill | What it does |
 |---|---|
 | **draft** | Evidence-gated prose from your approved argument; also reviewer responses and reuse provenance |
-| **voice-review** | Prose linter, style review, optional Humanizer pass behind a fact guard |
+| **voice-review** | Prose linter (including an audience-facing check), style review, optional Humanizer pass behind a fact guard |
 | **cite** | Every citation resolves and supports its sentence; switch or convert the citation style |
 
 ### `scholar-publish`: from manuscript to submission
